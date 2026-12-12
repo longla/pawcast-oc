@@ -123,6 +123,7 @@
       <div id="empty" class="story">
         <div class="kicker">Why Pawcast</div>
         <h2>One dog walk in OC. Eight places to check.</h2>
+        <a class="watch pill" href="https://longla.github.io/pawcast-oc/demo/pawcast-oc-demo.mp4" target="_blank" rel="noopener">▶ Watch the 2-minute demo video</a>
         <div class="flow">
           <div class="col">
             <div class="col-title">Today: the scramble</div>
@@ -166,7 +167,16 @@
     </section>
   </main>
 
-  <footer class="foot">Built with <b>Claude Opus 5.5</b> + <b>Tavily</b> live web · Claude Community × Tavily Build Day, Orange County</footer>
+  <footer class="foot"><a class="watch" href="https://longla.github.io/pawcast-oc/demo/pawcast-oc-demo.mp4" target="_blank" rel="noopener">▶ Watch the 2-minute demo video</a><br>Built with <b>Claude Opus 5.5</b> + <b>Tavily</b> live web · Claude Community × Tavily Build Day, Orange County</footer>
+
+  <div id="code-wrap" hidden>
+    <form class="code-box" id="code-form">
+      <h3>🔑 Enter your access code</h3>
+      <p class="code-msg"></p>
+      <input id="code-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Access code" aria-label="Access code">
+      <div class="code-actions"><button class="go" type="submit" id="code-ok">Unlock</button><button class="link" type="button" id="code-cancel">Cancel</button></div>
+    </form>
+  </div>
 
   <div id="flyer-wrap" hidden>
     <div class="flyer" id="flyer"></div>

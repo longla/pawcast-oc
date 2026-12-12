@@ -143,6 +143,7 @@ async function run(m, fields, label) {
   const t0 = performance.now();
   let text = "";
   let raf = 0;
+  let locked = null;
   const render = () => {
     raf = 0;
     renderAnswer(m, text, turn);
@@ -152,7 +153,7 @@ async function run(m, fields, label) {
     const res = await fetch("/api/run", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ mode: m, fields, lang: $("#lang").value, history: m === "ask" ? chatHistory : [] }),
+      body: JSON.stringify({ mode: m, fields, lang: $("#lang").value, history: m === "ask" ? chatHistory : [], code: localStorage.getItem(CODE_KEY) || undefined }),
     });
     const reader = res.body.getReader();
     const dec = new TextDecoder();
@@ -219,6 +220,8 @@ async function run(m, fields, label) {
           $(".stats", turn).textContent = fmt(lang).stats(ev.toolCalls, sources.size, fresh, ev.model);
           $(".trace", turn).classList.add("finished");
           status.textContent = fmt(lang).researched(ev.toolCalls, sources.size, fresh);
+        } else if (ev.type === "locked") {
+          locked = ev.reason;
         } else if (ev.type === "error") {
           const p = document.createElement("p");
           p.className = "error";
@@ -233,6 +236,16 @@ async function run(m, fields, label) {
     p.textContent = `${t("Connection problem")}: ${err.message}`;
     turn.append(p);
   } finally {
+    if (locked) {
+      turn.remove();
+      if (mode === m && !thread.children.length) $("#empty").hidden = false;
+      goBtn.textContent = t(goKey);
+      busy = false;
+      document.body.classList.remove("busy");
+      if (locked === "wrong") localStorage.removeItem(CODE_KEY);
+      askCode(locked).then((code) => code && run(m, fields, label));
+      return;
+    }
     const trace = $(".trace", turn);
     if (!trace.classList.contains("finished")) {
       trace.classList.add("finished", "failed");
@@ -250,6 +263,43 @@ async function run(m, fields, label) {
     document.body.classList.remove("busy");
   }
 }
+
+const CODE_KEY = "pawcast-code";
+const CODE_MSG = {
+  need: "The free Build Day preview has ended. Enter your access code to keep running live checks.",
+  wrong: "That code didn't work. Please check it and try again.",
+  tooMany: "Too many wrong codes. Please try again in an hour.",
+  ended: "Live checks are turned off for now. Thanks for trying Pawcast OC!",
+};
+
+// Resolves with the code to retry with, or null if the visitor cancels.
+function askCode(reason) {
+  const wrap = $("#code-wrap"), input = $("#code-input");
+  const canEnter = reason === "need" || reason === "wrong";
+  $(".code-msg", wrap).textContent = t(CODE_MSG[reason] || CODE_MSG.need);
+  input.hidden = $("#code-ok").hidden = !canEnter;
+  $("#code-cancel").textContent = t(canEnter ? "Cancel" : "Close");
+  input.value = "";
+  wrap.hidden = false;
+  (canEnter ? input : $("#code-cancel")).focus();
+  return new Promise((resolve) => {
+    const done = (code) => {
+      wrap.hidden = true;
+      $("#code-form").onsubmit = $("#code-cancel").onclick = wrap.onclick = null;
+      resolve(code);
+    };
+    $("#code-form").onsubmit = (e) => {
+      e.preventDefault();
+      const code = input.value.trim();
+      if (!code) return input.focus();
+      localStorage.setItem(CODE_KEY, code);
+      done(code);
+    };
+    $("#code-cancel").onclick = () => done(null);
+    wrap.onclick = (e) => e.target === wrap && done(null);
+  });
+}
+addEventListener("keydown", (e) => e.key === "Escape" && !$("#code-wrap").hidden && $("#code-cancel").click());
 
 const VERDICT_WORDS = {
   English: { green: "Good to go", yellow: "Go, with care", red: "Keep it short" },
