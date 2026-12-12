@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pawcast OC — the live forecast for Orange County pets</title>
+  <link rel="icon" href="/brand/logo.png" />
+  <meta name="theme-color" content="#f7f1e8" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Pawcast OC home">
+      <img class="logo" src="/brand/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo emoji',textContent:'🐾'}))" />
+      <div>
+        <h1>Pawcast <em>OC</em></h1>
+        <p>Live safety answers for Orange County pet parents</p>
+      </div>
+    </a>
+    <div class="controls">
+      <button id="emergency" class="emer" type="button"><span aria-hidden="true">🚑</span> Emergency<span class="long"> vet now</span></button>
+      <select id="lang" aria-label="Language">
+        <option value="English" data-short="🇺🇸 EN">🇺🇸 English</option>
+        <option value="Spanish" data-short="🇲🇽 ES">🇲🇽 Español</option>
+        <option value="Vietnamese" data-short="🇻🇳 VI">🇻🇳 Tiếng Việt</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="What do you need?">
+    <button class="tab active" data-mode="report" role="tab"><span class="ti" aria-hidden="true">☀️</span><span>Today's check</span></button>
+    <button class="tab" data-mode="lost" role="tab"><span class="ti" aria-hidden="true">🚨</span><span>Lost pet</span></button>
+    <button class="tab" data-mode="ask" role="tab"><span class="ti" aria-hidden="true">💬</span><span>Ask</span></button>
+  </nav>
+
+  <main class="layout">
+    <section class="panel inputs">
+      <!-- Paw Report -->
+      <form id="form-report" class="mode-form active" data-mode="report">
+        <h2>Is it safe to go out today?</h2>
+        <p class="hint">We check heat, smoke, fires, beach water, coyotes, outbreaks and food recalls for you, live.</p>
+
+        <fieldset class="chips big" data-name="pet" data-type="radio">
+          <legend>Who's going out?</legend>
+          <label><input type="radio" name="pet-r" value="dog" checked /><span>🐕 Dog</span></label>
+          <label><input type="radio" name="pet-r" value="puppy" /><span>🐶 Puppy</span></label>
+          <label><input type="radio" name="pet-r" value="senior dog" /><span>🦮 Senior dog</span></label>
+          <label><input type="radio" name="pet-r" value="short-nosed dog (bulldog, pug, frenchie)" /><span>🐾 Flat-faced dog</span></label>
+          <label><input type="radio" name="pet-r" value="outdoor cat" /><span>🐈 Outdoor cat</span></label>
+        </fieldset>
+
+        <fieldset class="chips" data-name="plans">
+          <legend>What are you planning?</legend>
+          <label><input type="checkbox" value="neighborhood walks" checked /><span>🚶 Walk</span></label>
+          <label><input type="checkbox" value="dog beach" /><span>🏖️ Beach</span></label>
+          <label><input type="checkbox" value="trail hike" /><span>🥾 Hike</span></label>
+          <label><input type="checkbox" value="dog park" /><span>🌳 Dog park</span></label>
+        </fieldset>
+
+        <label>Where? <select name="city" class="city-select"></select></label>
+        <button class="go" type="submit">🐾 Check today</button>
+        <p class="fine">Takes about a minute. You'll see every source we check.</p>
+      </form>
+
+      <!-- Lost Pet -->
+      <form id="form-lost" class="mode-form" data-mode="lost">
+        <h2>Lost pet? We'll help you move fast.</h2>
+        <p class="hint">Breathe. Fill in what you know; we'll find the right shelter for your city, tell you what to do in the next 2 hours, and make your flyer.</p>
+
+        <fieldset class="chips big" data-name="species" data-type="radio">
+          <legend>Who's missing?</legend>
+          <label><input type="radio" name="species-r" value="dog" checked /><span>🐕 Dog</span></label>
+          <label><input type="radio" name="species-r" value="cat" /><span>🐈 Cat</span></label>
+          <label><input type="radio" name="species-r" value="rabbit" /><span>🐇 Rabbit</span></label>
+          <label><input type="radio" name="species-r" value="bird" /><span>🦜 Bird</span></label>
+        </fieldset>
+        <div class="grid2">
+          <label>Name <input name="name" placeholder="Mochi" autocomplete="off" /></label>
+          <label>City <select name="city" class="city-select"></select></label>
+        </div>
+        <label>Last seen near <input name="where" placeholder="Street, cross street or park" /></label>
+        <label>When <input name="when" placeholder="e.g. this morning around 8" /></label>
+
+        <details class="more">
+          <summary>Add details for the flyer <span>(optional)</span></summary>
+          <div class="grid2">
+            <label>Breed <input name="breed" placeholder="Shiba Inu" /></label>
+            <label>Color / markings <input name="color" placeholder="red & white, curly tail" /></label>
+            <label>Collar / tags <input name="collar" placeholder="blue collar, no tag" /></label>
+            <label>Microchipped? <select name="chip"><option value="yes">yes</option><option value="no">no</option><option value="not sure" selected>not sure</option></select></label>
+          </div>
+          <label>Personality / how they got out <input name="notes" placeholder="shy with strangers, slipped out the side gate" /></label>
+          <label>Your phone <span class="private">stays on this device</span> <input name="phone" type="tel" placeholder="(949) 555-0100" data-local="1" /></label>
+          <label class="drop">
+            <input type="file" name="photo" accept="image/*" data-local="1" />
+            <span class="drop-text">📷 Add a photo <small>stays on this device</small></span>
+            <img class="drop-preview" alt="" hidden />
+          </label>
+        </details>
+        <button class="go urgent" type="submit">🔎 Start the search</button>
+      </form>
+
+      <!-- Ask -->
+      <form id="form-ask" class="mode-form" data-mode="ask">
+        <h2>Ask anything about your pet in OC</h2>
+        <p class="hint">Rules, vets, beaches, clinics, events: checked against today's web, with sources.</p>
+        <div class="examples">
+          <button type="button" data-q="Which 24/7 emergency vets are near Costa Mesa?"><span aria-hidden="true">🏥</span>Which 24/7 emergency vets are near Costa Mesa?</button>
+          <button type="button" data-q="How do I license my dog in Anaheim and what does it cost?"><span aria-hidden="true">📋</span>How do I license my dog in Anaheim and what does it cost?</button>
+          <button type="button" data-q="Low-cost vaccine clinics in OC this month?"><span aria-hidden="true">💉</span>Low-cost vaccine clinics in OC this month?</button>
+          <button type="button" data-q="Where can my dog go off-leash at the beach in OC?"><span aria-hidden="true">🏖️</span>Where can my dog go off-leash at the beach in OC?</button>
+          <button type="button" data-q="Pet-friendly evacuation shelters if a fire hits Yorba Linda?"><span aria-hidden="true">🔥</span>Pet-friendly evacuation shelters if a fire hits Yorba Linda?</button>
+        </div>
+        <div class="askbox">
+          <textarea name="question" rows="2" placeholder="Type your question…" aria-label="Your question" enterkeyhint="send"></textarea>
+          <button class="go" type="submit" aria-label="Ask">Ask</button>
+        </div>
+        <button class="link" type="button" id="new-chat" hidden>Start a new conversation</button>
+      </form>
+    </section>
+
+    <section class="panel output">
+      <div id="empty" class="story">
+        <div class="kicker">Why Pawcast</div>
+        <h2>One dog walk in OC. Eight places to check.</h2>
+        <div class="flow">
+          <div class="col">
+            <div class="col-title">Today: the scramble</div>
+            <ul class="pain">
+              <li><b>🌡️ Heat & pavement</b><span>weather.gov</span></li>
+              <li><b>💨 Smoke & air</b><span>South Coast AQMD</span></li>
+              <li><b>🔥 Fire & evacuations</b><span>CAL FIRE · OC Alert</span></li>
+              <li><b>🌊 Beach water</b><span>OC Health Care Agency</span></li>
+              <li><b>🐺 Coyotes & snakes</b><span>city police, local news</span></li>
+              <li><b>🦠 Outbreaks</b><span>vets, news</span></li>
+              <li><b>🍖 Food recalls</b><span>FDA</span></li>
+              <li><b>🏠 Lost pet shelter</b><span>depends on your city</span></li>
+            </ul>
+          </div>
+          <div class="arrow">→</div>
+          <div class="col engine">
+            <div class="col-title">Pawcast agent</div>
+            <ol>
+              <li><b>Claude plans</b><span>what to check, in parallel</span></li>
+              <li><b>Tavily searches, reads & crawls</b><span>the live web, right now</span></li>
+              <li><b>Claude verifies</b><span>official sources, no made-up numbers</span></li>
+              <li><b>You watch it work</b><span>every step on screen</span></li>
+            </ol>
+          </div>
+          <div class="arrow">→</div>
+          <div class="col">
+            <div class="col-title">One cited answer, ~1 minute</div>
+            <ul class="win">
+              <li data-go="report"><b>☀️ Paw Report</b><span>Green/yellow/red for 5 OC regions</span></li>
+              <li data-go="lost"><b>🚨 Lost Pet SOS</b><span>Right shelter, post, flyer</span></li>
+              <li data-go="ask"><b>💬 Ask Pawcast</b><span>Vets, rules, beaches, clinics</span></li>
+              <li data-go="emergency"><b>🚑 Emergency vet</b><span>24/7 hospitals, one tap</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="facts"><span><b>34</b> cities</span><span><b>5</b> regions</span><span><b>3</b> Tavily APIs</span><span><b>3</b> languages</span><span><b>Every</b> claim cited</span></div>
+      </div>
+      <div class="thread" data-mode="report"></div>
+      <div class="thread" data-mode="lost" hidden></div>
+      <div class="thread" data-mode="ask" hidden></div>
+    </section>
+  </main>
+
+  <footer class="foot">Built with <b>Claude Opus 5.5</b> + <b>Tavily</b> live web · Claude Community × Tavily Build Day, Orange County</footer>
+
+  <div id="flyer-wrap" hidden>
+    <div class="flyer" id="flyer"></div>
+    <div class="flyer-actions"><button class="go" id="print">Print flyer</button><button class="link" id="close-flyer">Close</button></div>
+  </div>
+
+  <template id="turn-tpl">
+    <article class="turn">
+      <div class="q"></div>
+      <div class="trace"><div class="trace-head"><span class="pulse"></span><span class="status">Starting…</span></div><div class="paws" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><ol class="steps"></ol></div>
+      <div class="verdict" hidden></div>
+      <div class="answer md"></div>
+      <div class="actions" hidden></div>
+      <div class="stats"></div>
+    </article>
+  </template>
+
+  <script src="/vendor/marked.js"></script>
+  <script src="/vendor/purify.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"id": "hook", "text": "It's Saturday morning in Orange County. Your dog is at the door, leash in mouth. But is it actually safe out there today?"},
+  {"id": "scramble", "text": "Heat on the pavement. Smoke from Santa Ana winds. A fire alert. Bacteria at the beach. Coyotes in the neighborhood. A pet food recall. That's eight different places to check. Every single day."},
+  {"id": "lost", "text": "And if your dog slips out the gate? Orange County has thirty-four cities, and not every city uses the same shelter. In a panic, most people call the wrong one."},
+  {"id": "meet", "text": "Meet Pawcast OC. The live forecast for Orange County pets, built with Claude Opus 5.5 and Tavily."},
+  {"id": "engine", "text": "Claude plans what to check. Tavily searches, reads, and crawls the live web, right now. Claude verifies every fact against official sources and cites it. And you watch every step happen."},
+  {"id": "report", "text": "Today's check gives you green, yellow, or red for five regions: the coast, north, central, and south county, and the canyons. Plus the best plan for your walk, beach day, or hike."},
+  {"id": "sos", "text": "Lost pet? Pawcast finds the right shelter for your city. In our live test in Irvine, it found Irvine's own animal care center, and that it's closed on Tuesdays. Then it gives you a two hour plan, a ready to post message, and a printable flyer. Your phone number and photo never leave your device."},
+  {"id": "extras", "text": "One tap finds twenty-four seven emergency vets. And Pawcast speaks English, Spanish, and Vietnamese, for every family in Orange County."},
+  {"id": "why", "text": "Live. Local. Cited. Before every walk, every beach day, and every emergency, every OC pet parent deserves one place to check."},
+  {"id": "close", "text": "Pawcast OC. Know before you go."}
+]

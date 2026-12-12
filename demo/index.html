@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawcast OC demo</title>
+<meta name="claude:search" content="A narrated, self-playing motion video that introduces Pawcast OC, a live safety app for Orange County pet parents built with Claude and Tavily. It shows the daily problem, how the agent researches the live web, the regional safety report, the lost pet helper, and why it matters. Press play to watch with voiceover and captions, or scrub the timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#f7f1e8;--card:#fffdf9;--ink:#1f1a16;--mut:#6f655c;--line:#e7ddd0;--acc:#d0613f;--red:#c8312b;--green:#2f8f5b;--yel:#d39b1d;--purple:#6b4fc8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#16120f;overflow:hidden}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.04}
+.a{will-change:transform,opacity}
+h1,h2,p{margin:0}
+.kick{font:700 30px Inter;color:var(--acc);letter-spacing:.02em}
+.big{font-size:118px}.mid{font-size:84px}.sm{font-size:56px}
+.mut{color:var(--mut)}.acc{color:var(--acc)}
+.shot{position:absolute;border-radius:28px;overflow:hidden;background:#fff;border:2px solid var(--line);box-shadow:0 40px 90px -30px rgba(60,35,20,.35)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.tag{position:absolute;display:flex;align-items:center;gap:16px;padding:22px 30px;border-radius:22px;background:var(--ink);color:#fff;font:600 36px Inter;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.tag i{font-size:42px;color:#ffb38f}
+.card{display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:24px;background:var(--card);border:2px solid var(--line)}
+.card i{font-size:54px;color:var(--acc);flex:none}
+.card b{display:block;font:700 34px Inter}.card span{font-size:24px;color:var(--mut)}
+#cap{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);width:max-content;max-width:1400px;padding:14px 28px;border-radius:16px;background:rgba(31,26,22,.85);color:#fff;font:500 28px/1.35 Inter;text-align:center;opacity:0;transition:opacity .2s}
+#bar{position:absolute;left:0;bottom:0;height:8px;background:var(--acc);width:0}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font:14px Inter;opacity:0;transition:opacity .3s}
+#wrap:hover #ui,#ui:focus-within,body.paused #ui{opacity:1}
+#ui button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.16);font-size:22px}
+#ui button:focus-visible{outline:3px solid #ffb38f}
+#seek{flex:1;accent-color:var(--acc);height:44px}
+#time{font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(22,18,15,.55);cursor:pointer;border:0;padding:0;width:100%}
+#start span{display:flex;align-items:center;gap:14px;padding:22px 34px;border-radius:99px;background:var(--acc);color:#fff;font:700 24px Inter;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
+#start i{font-size:30px}
+body.rec #ui,body.rec #start{display:none}
+body.rec #cap{transition:none}
+.dot{position:absolute;width:30px;height:30px;border-radius:50%;background:#d9cbb8}
+@media (prefers-reduced-motion: reduce){.a{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+
+  <section class="scene" data-s="hook">
+    <div class="a" data-a="pop 0.1 1.1" style="position:absolute;left:150px;top:200px;width:620px;height:620px;border-radius:50%;overflow:hidden;background:#d0613f"><img src="logo.png" alt="" style="width:100%;height:100%"></div>
+    <div style="position:absolute;left:880px;top:250px;width:930px">
+      <p class="kick a" data-a="up 0.3 0.7">Saturday, Orange County</p>
+      <h1 class="serif mid a" data-a="up 0.5 0.8" style="margin-top:26px">Your dog is at the door, leash in mouth.</h1>
+      <h1 class="serif big a acc" data-a="up 4.6 0.9" style="margin-top:50px">Is it safe out there today?</h1>
+    </div>
+  </section>
+
+  <section class="scene" data-s="scramble">
+    <p class="kick a" data-a="up 0 0.6" style="position:absolute;left:150px;top:110px">The daily scramble</p>
+    <div style="position:absolute;left:150px;top:190px;right:150px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px">
+      <div class="card a" data-a="pop 0.2 0.6"><i class="ti ti-temperature-sun"></i><div><b>Hot pavement</b><span>weather.gov</span></div></div>
+      <div class="card a" data-a="pop 1.3 0.6"><i class="ti ti-wind"></i><div><b>Wind smoke</b><span>South Coast AQMD</span></div></div>
+      <div class="card a" data-a="pop 2.6 0.6"><i class="ti ti-flame"></i><div><b>Fire alert</b><span>CAL FIRE · OC Alert</span></div></div>
+      <div class="card a" data-a="pop 3.8 0.6"><i class="ti ti-ripple"></i><div><b>Beach bacteria</b><span>OC Health Care Agency</span></div></div>
+      <div class="card a" data-a="pop 5.0 0.6"><i class="ti ti-paw"></i><div><b>Coyotes nearby</b><span>police, local news</span></div></div>
+      <div class="card a" data-a="pop 6.2 0.6"><i class="ti ti-bone"></i><div><b>Pet food recall</b><span>FDA</span></div></div>
+      <div class="card a" data-a="pop 7.0 0.6"><i class="ti ti-virus"></i><div><b>Outbreaks</b><span>vets, news</span></div></div>
+      <div class="card a" data-a="pop 7.6 0.6"><i class="ti ti-home-question"></i><div><b>Which shelter?</b><span>depends on your city</span></div></div>
+    </div>
+    <h1 class="serif big a" data-a="up 8.2 0.9" style="position:absolute;left:150px;top:640px">8 places to check.</h1>
+    <h1 class="serif big a acc" data-a="up 10.4 0.8" style="position:absolute;left:150px;top:780px">Every single day.</h1>
+  </section>
+
+  <section class="scene" data-s="lost">
+    <h1 class="serif big a" data-a="up 0.1 0.8" style="position:absolute;left:150px;top:150px;width:900px">Your dog slips out the gate.</h1>
+    <div id="dots" style="position:absolute;left:1080px;top:130px;width:700px;height:460px"></div>
+    <p class="serif sm a" data-a="up 2.4 0.7" style="position:absolute;left:150px;top:470px;width:860px">34 cities. Not every city uses the same shelter.</p>
+    <div class="tag a" data-a="pop 4.2 0.6" style="left:1060px;top:640px;background:#2f8f5b"><i class="ti ti-building-community" style="color:#c9f0d9"></i>Irvine: its own shelter</div>
+    <div class="tag a" data-a="pop 5.0 0.6" style="left:1060px;top:750px"><i class="ti ti-building"></i>OC Animal Care, Tustin</div>
+    <h1 class="serif mid a acc" data-a="up 6.7 0.8" style="position:absolute;left:150px;top:640px;width:860px">In a panic, most people call the wrong one.</h1>
+  </section>
+
+  <section class="scene" data-s="meet" style="background:var(--acc);color:#fff">
+    <div class="a" data-a="pop 0.1 1" style="position:absolute;left:50%;top:90px;margin-left:-180px;width:360px;height:360px;border-radius:50%;overflow:hidden;border:10px solid #fff"><img src="logo.png" alt="" style="width:100%;height:100%"></div>
+    <h1 class="serif a" data-a="up 0.6 0.8" style="position:absolute;left:0;right:0;top:480px;text-align:center;font-size:150px">Pawcast OC</h1>
+    <p class="a" data-a="up 1.6 0.7" style="position:absolute;left:0;right:0;top:660px;text-align:center;font:600 46px Inter">The live forecast for Orange County pets</p>
+    <div class="a" data-a="up 4.2 0.7" style="position:absolute;left:0;right:0;top:770px;display:flex;justify-content:center;gap:24px;font:700 34px Inter">
+      <span style="padding:16px 30px;border-radius:99px;background:#fff;color:var(--acc)">Claude Opus 5.5</span>
+      <span style="padding:16px 30px;border-radius:99px;background:var(--ink)">Tavily live web</span>
+    </div>
+  </section>
+
+  <section class="scene" data-s="engine">
+    <p class="kick a" data-a="up 0 0.6" style="position:absolute;left:120px;top:110px">How it works</p>
+    <div style="position:absolute;left:120px;top:180px;width:760px;display:grid;gap:26px">
+      <div class="card a" data-a="left 0.2 0.6"><i class="ti ti-route" style="color:var(--purple)"></i><div><b>Claude plans</b><span>what to check, in parallel</span></div></div>
+      <div class="card a" data-a="left 1.9 0.6"><i class="ti ti-world-search" style="color:var(--purple)"></i><div><b>Tavily searches, reads, crawls</b><span>the live web, right now</span></div></div>
+      <div class="card a" data-a="left 5.4 0.6"><i class="ti ti-rosette-discount-check" style="color:var(--purple)"></i><div><b>Claude verifies and cites</b><span>official sources, no made-up numbers</span></div></div>
+      <div class="card a" data-a="left 9.3 0.6"><i class="ti ti-eye" style="color:var(--purple)"></i><div><b>You watch every step</b><span>every call streams on screen</span></div></div>
+    </div>
+    <div class="shot a" data-a="right 1 0.9" data-kb="1 1.18 0 -6" style="left:960px;top:130px;width:860px;height:740px"><img src="shots/trace.jpg" alt="Pawcast streaming its live Tavily searches"></div>
+  </section>
+
+  <section class="scene" data-s="report">
+    <div class="shot a" data-a="up 0 0.9" data-kb="1 1.22 -14 -10" style="left:120px;top:90px;width:1220px;height:800px"><img src="shots/report.jpg" alt="County-wide Paw Report with five regions"></div>
+    <div style="position:absolute;left:1400px;top:150px;width:420px">
+      <p class="kick a" data-a="up 0.3 0.6">Today's check</p>
+      <h1 class="serif sm a" data-a="up 0.6 0.7" style="margin-top:20px">Green, yellow or red</h1>
+      <p class="a" data-a="up 2.2 0.7" style="margin-top:30px;font:600 38px/1.3 Inter">for 5 OC regions</p>
+      <div class="a" data-a="up 3.2 0.7" style="margin-top:26px;display:grid;gap:12px;font:600 28px Inter">
+        <span>Coast</span><span>North OC</span><span>Central OC</span><span>South OC</span><span>Canyons</span>
+      </div>
+      <p class="a acc" data-a="up 7.6 0.7" style="margin-top:36px;font:700 34px/1.25 Inter">+ the best plan for your walk, beach day or hike</p>
+    </div>
+  </section>
+
+  <section class="scene" data-s="sos">
+    <h1 class="serif big a" data-a="up 0 0.6" style="position:absolute;left:120px;top:90px;color:var(--red)">Lost pet?</h1>
+    <div class="shot a" data-a="up 0.6 0.8" data-kb="1 1.1 0 -4" style="left:120px;top:250px;width:900px;height:640px"><img src="shots/lost.jpg" alt="Lost Pet SOS shelter results for Irvine"></div>
+    <div class="tag a" data-a="pop 3.0 0.6" style="left:1080px;top:250px;background:var(--green)"><i class="ti ti-map-pin-check" style="color:#c9f0d9"></i>Irvine Animal Care Center</div>
+    <div class="tag a" data-a="pop 5.4 0.6" style="left:1080px;top:360px"><i class="ti ti-calendar-x"></i>Closed Tuesdays</div>
+    <div class="shot a" data-a="right 8.6 0.8" style="left:1080px;top:480px;width:400px;height:300px"><img src="shots/post.jpg" alt="Copy-ready lost pet post"></div>
+    <div class="shot a" data-a="pop 11.0 0.8" style="left:1510px;top:470px;width:310px;height:420px;transform-origin:center"><img src="shots/flyer.jpg" alt="Printable lost pet flyer"></div>
+    <div class="tag a" data-a="up 13.6 0.7" style="left:700px;top:120px;background:var(--acc)"><i class="ti ti-lock" style="color:#fff"></i>Phone + photo stay on device</div>
+  </section>
+
+  <section class="scene" data-s="extras">
+    <div class="a" data-a="pop 0.1 0.7" style="position:absolute;left:150px;top:200px;display:inline-flex;align-items:center;gap:20px;padding:34px 54px;border-radius:99px;background:var(--red);color:#fff;font:700 60px Inter"><i class="ti ti-ambulance" style="font-size:72px"></i>Emergency vet now</div>
+    <p class="serif sm a" data-a="up 0.9 0.7" style="position:absolute;left:150px;top:380px;width:900px">24/7 hospitals by region, in one tap.</p>
+    <div class="a" data-a="up 3.8 0.7" style="position:absolute;left:150px;top:620px;display:flex;gap:22px;font:700 44px Inter">
+      <span class="a" data-a="pop 4.2 0.5" style="padding:20px 34px;border-radius:99px;background:var(--ink);color:#fff">English</span>
+      <span class="a" data-a="pop 4.9 0.5" style="padding:20px 34px;border-radius:99px;background:var(--ink);color:#fff">Español</span>
+      <span class="a" data-a="pop 5.6 0.5" style="padding:20px 34px;border-radius:99px;background:var(--acc);color:#fff">Tiếng Việt</span>
+    </div>
+    <p class="a mut" data-a="up 6.4 0.7" style="position:absolute;left:150px;top:760px;font:600 40px Inter">for every family in Orange County</p>
+    <div class="shot a" data-a="right 3.0 0.9" style="left:1340px;top:70px;width:390px;height:840px;border-radius:52px;border:12px solid var(--ink)"><img src="shots/phone-vi.jpg" alt="Pawcast in Vietnamese on a phone"></div>
+  </section>
+
+  <section class="scene" data-s="why" style="background:var(--ink);color:#fff">
+    <div style="position:absolute;left:150px;top:150px;display:flex;gap:60px">
+      <h1 class="serif a" data-a="up 0.1 0.6" style="font-size:150px">Live.</h1>
+      <h1 class="serif a" data-a="up 0.7 0.6" style="font-size:150px">Local.</h1>
+      <h1 class="serif a" data-a="up 1.3 0.6" style="font-size:150px;color:#ffb38f">Cited.</h1>
+    </div>
+    <div style="position:absolute;left:150px;top:420px;display:grid;gap:22px;font:600 52px Inter">
+      <span class="a" data-a="left 2.4 0.6">Before every walk</span>
+      <span class="a" data-a="left 3.3 0.6">every beach day</span>
+      <span class="a" data-a="left 4.2 0.6">and every emergency</span>
+    </div>
+    <p class="a" id="proof" data-a="up 6.6 0.8" style="position:absolute;left:150px;top:820px;font:500 34px Inter;color:#d8cfc6"></p>
+  </section>
+
+  <section class="scene" data-s="close" style="background:var(--acc);color:#fff">
+    <div class="a" data-a="pop 0 0.9" style="position:absolute;left:50%;top:170px;margin-left:-170px;width:340px;height:340px;border-radius:50%;overflow:hidden;border:10px solid #fff"><img src="logo.png" alt="" style="width:100%;height:100%"></div>
+    <h1 class="serif a" data-a="up 0.2 0.7" style="position:absolute;left:0;right:0;top:560px;text-align:center;font-size:140px">Pawcast OC</h1>
+    <p class="serif a" data-a="up 1.3 0.7" style="position:absolute;left:0;right:0;top:730px;text-align:center;font-size:70px">Know before you go.</p>
+    <p class="a" data-a="up 2.3 0.7" style="position:absolute;left:0;right:0;top:880px;text-align:center;font:600 30px Inter;opacity:.9">Built with Claude + Tavily · Claude Community Build Day, Orange County</p>
+  </section>
+
+  <div id="cap"></div>
+  <div id="bar"></div>
+</div>
+<div id="ui"><button id="pp" aria-label="Play"><i class="ti ti-player-play"></i></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="time">0:00</span><button id="cc" aria-label="Toggle captions"><i class="ti ti-badge-cc"></i></button></div>
+<button id="start" aria-label="Play the demo with sound"><span><i class="ti ti-player-play"></i>Play the 2-minute demo</span></button>
+</div>
+<audio id="vo" src="narration.mp3" preload="auto"></audio>
+
+<script>
+{
+const TL = {"total":107.617,"scenes":[{"id":"hook","start":0.6,"dur":7.692},{"id":"scramble","start":8.742,"dur":12.502},{"id":"lost","start":21.693,"dur":9.512},{"id":"meet","start":31.655,"dur":7.922},{"id":"engine","start":40.027,"dur":12.232},{"id":"report","start":52.708,"dur":11.622},{"id":"sos","start":64.78,"dur":17.452},{"id":"extras","start":82.682,"dur":8.982},{"id":"why","start":92.113,"dur":10.162},{"id":"close","start":102.725,"dur":2.942}]};
+const CAPS = {};
+const PROOF = "Live today: county report, 49 sources in 54 seconds · lost pet search, 26 sources in 46 seconds";
+const stage = document.getElementById("stage"), vo = document.getElementById("vo"), cap = document.getElementById("cap"), bar = document.getElementById("bar");
+const seek = document.getElementById("seek"), time = document.getElementById("time"), pp = document.getElementById("pp");
+const rec = location.hash === "#record";
+let showCaps = true, playing = false, clock = 0, last = 0;
+if (rec) document.body.classList.add("rec");
+document.getElementById("proof").textContent = PROOF;
+
+const dots = document.getElementById("dots");
+dots.innerHTML = Array.from({length: 34}, (_, i) => `<span class="dot a" data-a="pop ${(2.4 + i * 0.05).toFixed(2)} 0.4" style="left:${(i % 7) * 100 + (Math.floor(i / 7) % 2) * 50}px;top:${Math.floor(i / 7) * 100}px;${i === 17 ? "background:#2f8f5b;width:44px;height:44px;margin:-7px" : i === 24 ? "background:#1f1a16;width:44px;height:44px;margin:-7px" : ""}"></span>`).join("");
+
+const scenes = [...document.querySelectorAll(".scene")].map((el) => {
+  const meta = TL.scenes.find((s) => s.id === el.dataset.s);
+  const items = [...el.querySelectorAll("[data-a]")].map((n) => {
+    const [type, at, dur] = n.dataset.a.split(" ");
+    return { n, type, at: +at, dur: +dur, kb: n.dataset.kb && n.dataset.kb.split(" ").map(Number), base: n.style.transform || "" };
+  });
+  return { el, ...meta, items };
+});
+scenes.forEach((s, i) => (s.end = i < scenes.length - 1 ? scenes[i + 1].start : TL.total));
+
+fetch("narration.json").then((r) => r.json()).then((d) => d.forEach((x) => (CAPS[x.id] = x.text))).catch(() => {});
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const out = (p) => 1 - (1 - p) ** 3;
+const back = (p) => 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function render(t) {
+  for (const s of scenes) {
+    const fadeIn = clamp((t - (s.start - 0.5)) / 0.5), fadeOut = clamp((s.end - t) / 0.45);
+    const vis = s === scenes[scenes.length - 1] ? fadeIn : Math.min(fadeIn, fadeOut);
+    s.el.style.opacity = vis;
+    if (!vis) continue;
+    const local = t - s.start;
+    for (const it of s.items) {
+      const p = reduce ? 1 : clamp((local - it.at) / it.dur), e = out(p);
+      let tr = "";
+      if (it.type === "up") tr = `translateY(${(1 - e) * 60}px)`;
+      else if (it.type === "left") tr = `translateX(${(1 - e) * -80}px)`;
+      else if (it.type === "right") tr = `translateX(${(1 - e) * 120}px)`;
+      else if (it.type === "pop") tr = `scale(${0.6 + 0.4 * back(p)})`;
+      if (it.kb && !reduce) {
+        const k = clamp((local - it.at) / Math.max(1, s.end - s.start - it.at));
+        const sc = it.kb[0] + (it.kb[1] - it.kb[0]) * k;
+        tr += ` translate(${it.kb[2] * k}%, ${it.kb[3] * k}%) scale(${sc})`;
+        it.n.style.transformOrigin = "top left";
+      }
+      it.n.style.opacity = it.type === "pop" ? clamp(p * 3) : e;
+      it.n.style.transform = tr + (it.base ? " " + it.base : "");
+    }
+  }
+  const cur = scenes.find((s) => t >= s.start - 0.1 && t < s.end);
+  const txt = cur && cur.id !== "close" && CAPS[cur.id];
+  cap.style.opacity = showCaps && txt && t < cur.start + cur.dur + 0.3 ? 1 : 0;
+  if (txt && cap.textContent !== txt) cap.textContent = txt;
+  bar.style.width = `${(t / TL.total) * 100}%`;
+  seek.value = Math.round((t / TL.total) * 1000);
+  time.textContent = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+}
+
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+addEventListener("resize", fit);
+fit();
+
+function tick(now) {
+  if (playing) {
+    clock = vo.paused || vo.ended ? clock + (now - last) / 1000 : vo.currentTime;
+    if (clock >= TL.total) { playing = false; clock = TL.total; setIcon(); }
+  }
+  last = now;
+  render(clock);
+  requestAnimationFrame(tick);
+}
+function setIcon() {
+  pp.innerHTML = `<i class="ti ti-player-${playing ? "pause" : "play"}"></i>`;
+  pp.setAttribute("aria-label", playing ? "Pause" : "Play");
+  document.body.classList.toggle("paused", !playing);
+}
+async function play() {
+  if (clock >= TL.total) clock = 0;
+  vo.currentTime = clock;
+  playing = true;
+  setIcon();
+  try { await vo.play(); } catch (e) {}
+}
+function pause() { playing = false; vo.pause(); setIcon(); }
+
+document.getElementById("start").addEventListener("click", (e) => { e.currentTarget.remove(); play(); });
+pp.addEventListener("click", () => (playing ? pause() : play()));
+seek.addEventListener("input", () => { clock = (seek.value / 1000) * TL.total; vo.currentTime = clock; render(clock); });
+document.getElementById("cc").addEventListener("click", () => (showCaps = !showCaps));
+addEventListener("keydown", (e) => {
+  if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); }
+  if (e.key === "ArrowRight") { clock = Math.min(TL.total, clock + 5); vo.currentTime = clock; }
+  if (e.key === "ArrowLeft") { clock = Math.max(0, clock - 5); vo.currentTime = clock; }
+});
+
+window.__total = TL.total;
+window.__seek = (t) => { clock = t; render(t); };
+if (rec) render(0); else { setIcon(); requestAnimationFrame(tick); }
+}
+</script>
+</body>
+</html>
