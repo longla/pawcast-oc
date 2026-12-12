@@ -1,5 +1,7 @@
 # 🐾 Pawcast OC
 
+**▶ Demo:** https://longla.github.io/pawcast-oc/ · **🎥 Video (1:48):** https://longla.github.io/pawcast-oc/demo/pawcast-oc-demo.mp4
+
 **The live forecast for Orange County pets.** Claude Opus 5.5 + Tavily live web, built at Claude Community × Tavily Build Day, Orange County.
 
 OC has ~1M pet households, 34 cities, a patchwork of shelter jurisdictions, and a climate that can hurt pets fast: heat, Santa Ana fire smoke, beach bacteria, coyotes, fireworks, and outbreaks. The information exists, but it's scattered across dozens of agency sites and changes daily. Pawcast pulls it together live for your city.
