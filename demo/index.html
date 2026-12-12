@@ -40,7 +40,12 @@ h1,h2,p{margin:0}
 #start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(22,18,15,.55);cursor:pointer;border:0;padding:0;width:100%}
 #start span{display:flex;align-items:center;gap:14px;padding:22px 34px;border-radius:99px;background:var(--acc);color:#fff;font:700 24px Inter;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
 #start i{font-size:30px}
-body.rec #ui,body.rec #start{display:none}
+body.rec #ui,body.rec #start,body.rec #live{display:none}
+#live{position:fixed;top:16px;right:16px;z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:#fff;color:var(--acc);font:700 17px Inter;text-decoration:none;box-shadow:0 12px 34px -8px rgba(0,0,0,.45)}
+#live:hover{background:var(--acc);color:#fff}
+#live:focus-visible{outline:3px solid #ffb38f;outline-offset:3px}
+#live i{font-size:20px}
+@media (max-width:520px){#start span{font-size:17px;padding:14px 24px}#start i{font-size:22px}#live{top:10px;right:10px;min-height:44px;padding:0 16px;font-size:15px}}
 body.rec #cap{transition:none}
 .dot{position:absolute;width:30px;height:30px;border-radius:50%;background:#d9cbb8}
 @media (prefers-reduced-motion: reduce){.a{transition:none}}
@@ -167,6 +172,7 @@ body.rec #cap{transition:none}
 <div id="ui"><button id="pp" aria-label="Play"><i class="ti ti-player-play"></i></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="time">0:00</span><button id="cc" aria-label="Toggle captions"><i class="ti ti-badge-cc"></i></button></div>
 <button id="start" aria-label="Play the demo with sound"><span><i class="ti ti-player-play"></i>Play the 2-minute demo</span></button>
 </div>
+<a id="live" href="https://pawcast-oc.vercel.app" target="_blank" rel="noopener"><i class="ti ti-paw"></i>Try the live app<i class="ti ti-arrow-up-right"></i></a>
 <audio id="vo" src="narration.mp3" preload="auto"></audio>
 
 <script>
@@ -177,7 +183,7 @@ const PROOF = "Live today: county report, 49 sources in 54 seconds · lost pet s
 const stage = document.getElementById("stage"), vo = document.getElementById("vo"), cap = document.getElementById("cap"), bar = document.getElementById("bar");
 const seek = document.getElementById("seek"), time = document.getElementById("time"), pp = document.getElementById("pp");
 const rec = location.hash === "#record";
-let showCaps = true, playing = false, clock = 0, last = 0;
+let showCaps = true, playing = false, clock = 0, last = 0, started = false;
 if (rec) document.body.classList.add("rec");
 document.getElementById("proof").textContent = PROOF;
 
@@ -247,7 +253,8 @@ function tick(now) {
     if (clock >= TL.total) { playing = false; clock = TL.total; setIcon(); }
   }
   last = now;
-  render(clock);
+  render(started ? clock : 6);
+  if (!started) { cap.style.opacity = 0; bar.style.width = "0"; seek.value = 0; time.textContent = "0:00"; }
   requestAnimationFrame(tick);
 }
 function setIcon() {
@@ -256,6 +263,7 @@ function setIcon() {
   document.body.classList.toggle("paused", !playing);
 }
 async function play() {
+  started = true;
   if (clock >= TL.total) clock = 0;
   vo.currentTime = clock;
   playing = true;
@@ -266,7 +274,7 @@ function pause() { playing = false; vo.pause(); setIcon(); }
 
 document.getElementById("start").addEventListener("click", (e) => { e.currentTarget.remove(); play(); });
 pp.addEventListener("click", () => (playing ? pause() : play()));
-seek.addEventListener("input", () => { clock = (seek.value / 1000) * TL.total; vo.currentTime = clock; render(clock); });
+seek.addEventListener("input", () => { started = true; clock = (seek.value / 1000) * TL.total; vo.currentTime = clock; render(clock); });
 document.getElementById("cc").addEventListener("click", () => (showCaps = !showCaps));
 addEventListener("keydown", (e) => {
   if (e.key === " ") { e.preventDefault(); playing ? pause() : play(); }
