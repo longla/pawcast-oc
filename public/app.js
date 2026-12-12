@@ -278,6 +278,7 @@ function askCode(reason) {
   const canEnter = reason === "need" || reason === "wrong";
   $(".code-msg", wrap).textContent = t(CODE_MSG[reason] || CODE_MSG.need);
   input.hidden = $("#code-ok").hidden = !canEnter;
+  $(".code-contact", wrap).hidden = reason === "ended";
   $("#code-cancel").textContent = t(canEnter ? "Cancel" : "Close");
   input.value = "";
   wrap.hidden = false;
