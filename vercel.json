@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/vendor.mjs",
+  "outputDirectory": "public",
+  "functions": { "api/run.mjs": { "maxDuration": 300 } }
+}
