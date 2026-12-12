@@ -17,6 +17,24 @@ const CACHE_MS = 20 * 60 * 1000;
 const cache = new Map();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Public hosting guard: every fresh run spends real Claude + Tavily credits.
+const PER_IP_HOUR = Number(process.env.PAWCAST_PER_IP_HOUR || 8);
+const PER_DAY = Number(process.env.PAWCAST_PER_DAY || 150);
+const ipRuns = new Map();
+let day = { date: "", count: 0 };
+function overLimit(req) {
+  const ip = req.headers["fly-client-ip"] || req.socket.remoteAddress || "?";
+  const now = Date.now(), today = new Date().toISOString().slice(0, 10);
+  if (day.date !== today) day = { date: today, count: 0 };
+  const recent = (ipRuns.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (recent.length >= PER_IP_HOUR) return "You've hit the hourly limit for live checks. Please try again in a little while.";
+  if (day.count >= PER_DAY) return "Pawcast has hit today's limit for live checks. Please try again tomorrow.";
+  recent.push(now);
+  ipRuns.set(ip, recent);
+  day.count++;
+  return null;
+}
+
 async function readBody(req) {
   let raw = "";
   for await (const chunk of req) {
@@ -51,6 +69,12 @@ async function handleRun(req, res) {
       if (ev.type === "tool_start" || ev.type === "tool_done") await sleep(70);
       else if (ev.type === "text") await sleep(4);
     }
+    return res.end();
+  }
+
+  const limited = overLimit(req);
+  if (limited) {
+    send({ type: "error", text: limited });
     return res.end();
   }
 
