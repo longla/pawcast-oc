@@ -297,7 +297,9 @@ function askCode(reason) {
       done(code);
     };
     $("#code-cancel").onclick = () => done(null);
-    wrap.onclick = (e) => e.target === wrap && done(null);
+    wrap.onclick = (e) => {
+      if (e.target === wrap) done(null);
+    };
   });
 }
 addEventListener("keydown", (e) => e.key === "Escape" && !$("#code-wrap").hidden && $("#code-cancel").click());
