@@ -1,6 +1,6 @@
 # 🐾 Pawcast OC
 
-**🟢 Live app:** https://pawcast-oc.vercel.app (open to all until noon PT Dec 13, 2026; access code after that) · **▶ Demo:** https://longla.github.io/pawcast-oc/ · **🎥 Video (1:48):** https://longla.github.io/pawcast-oc/demo/pawcast-oc-demo.mp4
+**🟢 Live app:** https://pawcast-oc.vercel.app (live checks need an access code) · **▶ Demo:** https://longla.github.io/pawcast-oc/ · **🎥 Video (1:48):** https://longla.github.io/pawcast-oc/demo/pawcast-oc-demo.mp4
 
 **The live forecast for Orange County pets.** Claude Opus 5.5 + Tavily live web, built at Claude Community × Tavily Build Day, Orange County.
 

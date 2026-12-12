@@ -266,7 +266,7 @@ async function run(m, fields, label) {
 
 const CODE_KEY = "pawcast-code";
 const CODE_MSG = {
-  need: "The free Build Day preview has ended. Enter your access code to keep running live checks.",
+  need: "Live checks on this hosted demo need an access code. Enter yours to continue, or watch the 2-minute demo video.",
   wrong: "That code didn't work. Please check it and try again.",
   tooMany: "Too many wrong codes. Please try again in an hour.",
   ended: "Live checks are turned off for now. Thanks for trying Pawcast OC!",

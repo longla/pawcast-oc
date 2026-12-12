@@ -124,7 +124,7 @@ const I18N = {
   "Unlock": ["Desbloquear", "Mở khóa"],
   "Cancel": ["Cancelar", "Hủy"],
   "Access code": ["Código de acceso", "Mã truy cập"],
-  "The free Build Day preview has ended. Enter your access code to keep running live checks.": ["La vista previa gratuita del Build Day terminó. Ingresa tu código de acceso para seguir usando las consultas en vivo.", "Bản xem thử miễn phí của Build Day đã kết thúc. Nhập mã truy cập để tiếp tục kiểm tra trực tiếp."],
+  "Live checks on this hosted demo need an access code. Enter yours to continue, or watch the 2-minute demo video.": ["Las consultas en vivo de esta demo necesitan un código de acceso. Ingresa el tuyo para continuar, o mira el video demo de 2 minutos.", "Tính năng kiểm tra trực tiếp trên bản demo này cần mã truy cập. Nhập mã của bạn để tiếp tục, hoặc xem video giới thiệu 2 phút."],
   "That code didn't work. Please check it and try again.": ["Ese código no funcionó. Revísalo e inténtalo de nuevo.", "Mã này không đúng. Vui lòng kiểm tra và thử lại."],
   "Too many wrong codes. Please try again in an hour.": ["Demasiados códigos incorrectos. Inténtalo de nuevo en una hora.", "Nhập sai mã quá nhiều lần. Vui lòng thử lại sau một giờ."],
   "Live checks are turned off for now. Thanks for trying Pawcast OC!": ["Las consultas en vivo están desactivadas por ahora. ¡Gracias por probar Pawcast OC!", "Tính năng kiểm tra trực tiếp tạm thời đã tắt. Cảm ơn bạn đã dùng thử Pawcast OC!"],
