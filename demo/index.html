@@ -40,20 +40,12 @@ h1,h2,p{margin:0}
 #start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(22,18,15,.55);cursor:pointer;border:0;padding:0;width:100%}
 #start span{display:flex;align-items:center;gap:14px;padding:22px 34px;border-radius:99px;background:var(--acc);color:#fff;font:700 24px Inter;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
 #start i{font-size:30px}
-body.rec #ui,body.rec #start,body.rec #live,body.rec #contact{display:none}
-#contact{position:fixed;top:76px;right:16px;z-index:30;text-align:right;font:600 16px Inter}
-#contact summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(31,26,22,.85);color:#fff;cursor:pointer;box-shadow:0 12px 34px -8px rgba(0,0,0,.45)}
-#contact summary::-webkit-details-marker{display:none}
-#contact summary:focus-visible{outline:3px solid #ffb38f;outline-offset:3px}
-#contact .card2{margin-top:10px;padding:16px 18px;border-radius:16px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 20px 50px -12px rgba(0,0,0,.5);width:290px}
-#contact .card2 b{display:block;font-size:17px;margin-bottom:2px}#contact .card2 p{margin:0 0 10px;color:var(--mut);font-weight:500;font-size:14px}
-#contact .card2 a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--acc);text-decoration:none;font-weight:700}
-#contact .card2 a:hover{text-decoration:underline}#contact .card2 i{font-size:22px}
+body.rec #ui,body.rec #start,body.rec #live{display:none}
 #live{position:fixed;top:16px;right:16px;z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:#fff;color:var(--acc);font:700 17px Inter;text-decoration:none;box-shadow:0 12px 34px -8px rgba(0,0,0,.45)}
 #live:hover{background:var(--acc);color:#fff}
 #live:focus-visible{outline:3px solid #ffb38f;outline-offset:3px}
 #live i{font-size:20px}
-@media (max-width:520px){#contact{top:64px;right:10px;font-size:14px}#contact summary{padding:0 14px}#contact .card2{width:min(290px,calc(100vw - 20px))}#start span{font-size:17px;padding:14px 24px}#start i{font-size:22px}#live{top:10px;right:10px;min-height:44px;padding:0 16px;font-size:15px}}
+@media (max-width:520px){#start span{font-size:17px;padding:14px 24px}#start i{font-size:22px}#live{top:10px;right:10px;min-height:44px;padding:0 16px;font-size:15px}}
 body.rec #cap{transition:none}
 .dot{position:absolute;width:30px;height:30px;border-radius:50%;background:#d9cbb8}
 @media (prefers-reduced-motion: reduce){.a{transition:none}}
@@ -181,7 +173,6 @@ body.rec #cap{transition:none}
 <button id="start" aria-label="Play the demo with sound"><span><i class="ti ti-player-play"></i>Play the 2-minute demo</span></button>
 </div>
 <a id="live" href="https://pawcast-oc.vercel.app" target="_blank" rel="noopener"><i class="ti ti-paw"></i>Try the live app<i class="ti ti-arrow-up-right"></i></a>
-<details id="contact"><summary><i class="ti ti-key"></i>Get an access code</summary><div class="card2"><b>Long La</b><p>Live checks need an access code. Reach out and I'll send you one.</p><a href="tel:+16572726537"><i class="ti ti-phone"></i>(657) 272-6537</a><a href="sms:+16572726537"><i class="ti ti-message"></i>Text me</a><a href="mailto:baolonguit@gmail.com?subject=Pawcast%20OC%20access%20code"><i class="ti ti-mail"></i>baolonguit@gmail.com</a></div></details>
 <audio id="vo" src="narration.mp3" preload="auto"></audio>
 
 <script>

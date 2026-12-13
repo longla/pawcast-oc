@@ -122,7 +122,6 @@ const I18N = {
   "▶ Watch the 2-minute demo video": ["▶ Mira el video demo de 2 minutos", "▶ Xem video giới thiệu 2 phút"],
   "🔑 Enter your access code": ["🔑 Ingresa tu código de acceso", "🔑 Nhập mã truy cập"],
   "Unlock": ["Desbloquear", "Mở khóa"],
-  "Need a code? Contact Long La:": ["¿Necesitas un código? Contacta a Long La:", "Cần mã? Liên hệ Long La:"],
   "Cancel": ["Cancelar", "Hủy"],
   "Access code": ["Código de acceso", "Mã truy cập"],
   "Live checks on this hosted demo need an access code. Enter yours to continue, or watch the 2-minute demo video.": ["Las consultas en vivo de esta demo necesitan un código de acceso. Ingresa el tuyo para continuar, o mira el video demo de 2 minutos.", "Tính năng kiểm tra trực tiếp trên bản demo này cần mã truy cập. Nhập mã của bạn để tiếp tục, hoặc xem video giới thiệu 2 phút."],

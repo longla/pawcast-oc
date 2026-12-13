@@ -324,6 +324,3 @@ body.busy .emer { opacity: .6; cursor: progress; }
 .watch:hover { text-decoration: underline; }
 .watch.pill { margin: -6px 0 16px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--accent); }
 .foot .watch { margin-bottom: 2px; }
-.code-contact { margin: -4px 0 14px; font-size: 14px; color: var(--muted); line-height: 1.6; }
-.code-contact a { color: var(--accent); font-weight: 700; text-decoration: none; display: inline-block; min-height: 32px; line-height: 32px; }
-.code-contact a:hover { text-decoration: underline; }
